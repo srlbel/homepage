@@ -1,175 +1,280 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="icon" href="assets/logo.jpg" type="image/x-icon" />
-    <title>Homepage</title>
-  </head>
 
-  <body>
-    <main class="main-container">
-      <img src="./assets/guts.jpg" />
-
-      <div class="card">
-        <h1 onclick="toggleSelection(this)">school</h1>
-        <div class="content">
-          <ul>
-            <li><a href="https://outlook.office.com/mail/">ms outlook</a></li>
-            <li><a href="https://teams.microsoft.com/v2/">ms teams</a></li>
-            <li><a href="https://pregradov.usc.edu.co/">moddle</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="card">
-        <h1 onclick="toggleSelection(this)">music</h1>
-        <div class="content closed">
-          <ul>
-            <li><a href="https://www.youtube.com/">youtube</a></li>
-            <li><a href="https://tidal.com/">tidal</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="card">
-        <h1 onclick="toggleSelection(this)">stuff</h1>
-        <div class="content closed">
-          <ul>
-            <li><a href="https://github.com/">github</a></li>
-            <li><a href="https://news.ycombinator.com/">hackernews</a></li>
-            <li> <a href="https://dash.cloudflare.com/">cloudflare</a></li>
-            <li> <a href="https://mail.proton.me/u/1/inbox">mail</a></li>
-          </ul>
-        </div>
-      </div>
-    </main>
-  </body>
-
-  <style>
-    :root {
-      --base-color: #24273a;
-      --text-color: #cad3f5;
-      --accent-color: #a6da95;
-    }
-
-    html,
-    body {
-      height: 100vh;
-      margin: 0;
-      font-family: "Roboto Mono";
-      font-weight: 400;
-      background-color: var(--base-color);
-      color: var(--text-color);
-    }
-
-    .card a {
-      all: unset;
-      cursor: pointer;
-      color: var(--text-color);
-      text-decoration: underline;
-      text-underline-offset: 2px;
-      transition: all 0.3s ease;
-    }
-
-    .card a:hover {
-      color: var(--accent-color);
-    }
-
-    .main-container {
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      justify-content: center;
-      height: 100vh;
-      width: 100%;
-      gap: 2rem;
-    }
-
-    .card {
-      display: flex;
-      flex-direction: row;
-      align-items: stretch;
-      min-height: 15rem;
-      gap: 1rem;
-    }
-
-    .card h1 {
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
-      background-color: var(--accent-color);
-      color: var(--base-color);
-      margin: 0;
-      padding: 0.5rem;
-      font-size: 1.2rem;
-      font-weight: 400;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      user-select: none;
-      transition: 0.3s ease;
-    }
-
-    .card h1:hover {
-      background-color: var(--base-color);
-      box-shadow: inset 0 0 0 2px var(--accent-color);
-      color: var(--text-color)
-    }
-
-    .content {
-      width: 200px;
-      overflow: hidden;
-      transition: width 0.3s ease;
-    }
-
-    .content.closed {
-      width: 0;
-      padding: 0;
-    }
-
-    .content ul {
-      list-style: none;
-      padding: 1rem;
-      margin: 0;
-      text-align: left;
-    }
-
-    .content li {
-      margin: 0.3rem 0;
-    }
-
-    img {
-      height: 20rem;
-    }
-  </style>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap"
+    rel="stylesheet" />
+  <link rel="icon" href="assets/logo.jpg" type="image/x-icon" />
+  <title>Homepage</title>
 
   <script>
-    function toggleSelection(el) {
-      const clickedContent = el.nextElementSibling;
-      const allContents = document.querySelectorAll(".content");
-      const openContents = Array.from(allContents).filter(
-        (c) => !c.classList.contains("closed")
-      );
-
-      if (
-        !clickedContent.classList.contains("closed") &&
-        openContents.length === 1
-      )
-        return;
-
-      allContents.forEach((content) => {
-        if (content !== clickedContent) {
-          content.classList.add("closed");
-        }
-      });
-
-      clickedContent.classList.toggle("closed");
-    }
+    (function () {
+      const savedTheme = localStorage.getItem("theme") || "mocha";
+      document.documentElement.setAttribute("data-theme", savedTheme)
+    })();
   </script>
+</head>
+
+<body>
+  <main class="main-container">
+    <img src="./assets/guts.jpg" />
+
+    <div class="card active-card">
+      <h1 onclick="toggleSelection(this)">school</h1>
+      <div class="content">
+        <ul>
+          <li><a href="https://outlook.office.com/mail/">ms outlook</a></li>
+          <li><a href="https://teams.microsoft.com/v2/">ms teams</a></li>
+          <li><a href="https://pregradov.usc.edu.co/">moddle</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h1 onclick="toggleSelection(this)">music</h1>
+      <div class="content closed">
+        <ul>
+          <li><a href="https://www.youtube.com/">youtube</a></li>
+          <li><a href="https://tidal.com/">tidal</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h1 onclick="toggleSelection(this)">stuff</h1>
+      <div class="content closed">
+        <ul>
+          <li><a href="https://github.com/">github</a></li>
+          <li><a href="https://news.ycombinator.com/">hackernews</a></li>
+          <li> <a href="https://dash.cloudflare.com/">cloudflare</a></li>
+          <li> <a href="https://mail.proton.me/u/1/inbox">mail</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h1 onclick="toggleSelection(this)">config</h1>
+      <div class="content closed">
+        <ul class="theme-menu">
+          <li>
+            <label for="theme-select">theme:</label>
+            <select id="theme-select" onchange="changeTheme(this.value)">
+              <option value="mocha">catppuccin mocha</option>
+              <option value="latte">catppuccin latte</option>
+            </select>
+          </li>
+          <li>
+            <button class="reset-btn" onclick="resetTheme()">reset theme</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </main>
+</body>
+
+<style>
+  :root,
+  html[data-theme="mocha"] {
+    --base-color: #24273a;
+    --text-color: #cad3f5;
+    --accent-color: #a6da95;
+  }
+
+  html[data-theme="latte"] {
+    --base-color: #eff1f5;
+    --text-color: #4c4f69;
+    --accent-color: #40a02b;
+  }
+
+  html,
+  body {
+    height: 100vh;
+    margin: 0;
+    font-family: "Roboto Mono";
+    font-weight: 400;
+    background-color: var(--base-color);
+    color: var(--text-color);
+  }
+
+  .card a {
+    all: unset;
+    cursor: pointer;
+    color: var(--text-color);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: all 0.3s ease;
+  }
+
+  .card a:hover {
+    color: var(--accent-color);
+  }
+
+  .main-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    width: 100%;
+    gap: 2rem;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    min-height: 15rem;
+    gap: 1rem;
+  }
+
+  .card h1 {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    background-color: var(--accent-color);
+    color: var(--base-color);
+    margin: 0;
+    padding: 0.5rem;
+    font-size: 1.2rem;
+    font-weight: 400;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    user-select: none;
+    transition: 0.3s ease;
+  }
+
+  .card h1:hover {
+    background-color: var(--base-color);
+    box-shadow: inset 0 0 0 2px var(--accent-color);
+    color: var(--text-color)
+  }
+
+  .card.active-card h1 {
+    background-color: var(--base-color);
+    box-shadow: inset 0 0 0 2px var(--accent-color);
+    color: var(--text-color)
+  }
+
+  .content {
+    width: 200px;
+    overflow: hidden;
+    transition: width 0.3s ease;
+  }
+
+  .content.closed {
+    width: 0;
+    padding: 0;
+  }
+
+  .content ul {
+    list-style: none;
+    padding: 1rem;
+    margin: 0;
+    text-align: left;
+  }
+
+  .content li {
+    margin: 0.3rem 0;
+  }
+
+  img {
+    height: 20rem;
+  }
+
+  .theme-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .theme-menu select {
+    background-color: var(--base-color);
+    color: var(--text-color);
+    border: 1px solid var(--accent-color);
+    font-family: "Roboto Mono";
+    padding: 0.2rem;
+    margin-top: 0.3rem;
+    width: 100%;
+    outline: none;
+    cursor: pointer;
+  }
+
+  .reset-btn {
+    background: transparent;
+    color: var(--text-color);
+    border: 1px solid var(--text-color);
+    font-family: "Roboto Mono";
+    font-size: 0.8rem;
+    padding: 0.2rem 0.5rem;
+    cursor: pointer;
+    transition: 0.2s ease;
+    width: 100%;
+  }
+
+  .reset-btn:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+  }
+</style>
+
+<script>
+  const DEFAULT_THEME = "mocha";
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const savedTheme = localStorage.getItem("theme") || DEFAULT_THEME;
+    const selectEl = document.getElementById("theme-select");
+    if (selectEl) {
+      selectEl.value = savedTheme;
+    }
+  });
+
+  function changeTheme(themeName) {
+    document.documentElement.setAttribute("data-theme", themeName);
+    localStorage.setItem("theme", themeName);
+  }
+
+  function resetTheme() {
+    localStorage.removeItem("theme");
+    changeTheme(DEFAULT_THEME);
+    document.getElementById("theme-select").value = DEFAULT_THEME;
+  }
+
+  function toggleSelection(el) {
+    const clickedContent = el.nextElementSibling;
+    const clickedCard = el.parentElement;
+    const allContents = document.querySelectorAll(".content");
+    const allCards = document.querySelectorAll(".card");
+
+    const openContents = Array.from(allContents).filter(
+      (c) => !c.classList.contains("closed")
+    );
+
+    if (
+      !clickedContent.classList.contains("closed") &&
+      openContents.length === 1
+    ) {
+      return;
+    }
+
+    allContents.forEach((content) => {
+      if (content !== clickedContent) {
+        content.classList.add("closed");
+      }
+    });
+
+    allCards.forEach((card) => {
+      if (card !== clickedCard) {
+        card.classList.remove("active-card");
+      }
+    });
+
+    clickedContent.classList.toggle("closed");
+    clickedCard.classList.toggle("active-card");
+  }
+</script>
+
 </html>
