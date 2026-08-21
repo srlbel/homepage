@@ -15,7 +15,7 @@
 
   <body>
     <main class="main-container">
-      <img src="./assets/logo.jpg" />
+      <img src="./assets/guts.jpg" />
 
       <div class="card">
         <h1 onclick="toggleSelection(this)">school</h1>
@@ -29,23 +29,11 @@
       </div>
 
       <div class="card">
-        <h1 onclick="toggleSelection(this)">ai</h1>
-        <div class="content closed">
-          <ul>
-            <li><a href="https://chatgpt.com/">chatgpt</a></li>
-            <li><a href="https://claude.ai/">claude</a></li>
-            <li><a href="https://gemini.google.com/">gemini</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="card">
         <h1 onclick="toggleSelection(this)">music</h1>
         <div class="content closed">
           <ul>
             <li><a href="https://www.youtube.com/">youtube</a></li>
-            <li><a href="https://open.spotify.com/">spotify</a></li>
-            <li>sm playlist ¿?</li>
+            <li><a href="https://tidal.com/">tidal</a></li>
           </ul>
         </div>
       </div>
@@ -56,10 +44,8 @@
           <ul>
             <li><a href="https://github.com/">github</a></li>
             <li><a href="https://news.ycombinator.com/">hackernews</a></li>
-            <li><a href="https://x.com">x</a></li>
-            <li>
-              <a href="https://roadmap.sh/game-developer">game dev roadmap</a>
-            </li>
+            <li> <a href="https://dash.cloudflare.com/">cloudflare</a></li>
+            <li> <a href="https://mail.proton.me/u/1/inbox">mail</a></li>
           </ul>
         </div>
       </div>
@@ -68,9 +54,9 @@
 
   <style>
     :root {
-      --base-color: #fff4ed;
-      --text-color: #1d1d1d;
-      --accent-color: #e15b73;
+      --base-color: #24273a;
+      --text-color: #cad3f5;
+      --accent-color: #a6da95;
     }
 
     html,
@@ -118,6 +104,7 @@
       writing-mode: vertical-rl;
       transform: rotate(180deg);
       background-color: var(--accent-color);
+      color: var(--base-color);
       margin: 0;
       padding: 0.5rem;
       font-size: 1.2rem;
@@ -132,6 +119,7 @@
     .card h1:hover {
       background-color: var(--base-color);
       box-shadow: inset 0 0 0 2px var(--accent-color);
+      color: var(--text-color)
     }
 
     .content {
