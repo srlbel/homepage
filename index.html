@@ -232,6 +232,62 @@
     border-color: var(--accent-color);
     color: var(--accent-color);
   }
+
+  @media (max-width: 768px) {
+
+    html,
+    body {
+      height: auto;
+      min-height: 100vh;
+    }
+
+    .main-container {
+      flex-direction: column;
+      justify-content: flex-start;
+      height: auto;
+      min-height: 100vh;
+      padding: 1.5rem 1rem;
+      box-sizing: border-box;
+      gap: 1rem;
+    }
+
+    img {
+      width: 100%;
+      max-width: 22rem;
+      height: 100%;
+      max-height: 18rem;
+      object-fit: contain;
+    }
+
+    .card {
+      flex-direction: column;
+      align-items: stretch;
+      min-height: 0;
+      gap: 0;
+      width: 100%;
+      max-width: 22rem;
+    }
+
+    .card h1 {
+      writing-mode: horizontal-tb;
+      transform: none;
+      padding: 0.7rem 1rem;
+      text-align: left;
+    }
+
+    .content {
+      width: 100%;
+      height: auto;
+      max-height: 20rem;
+      transition: max-height 0.3s ease;
+    }
+
+    .content.closed {
+      width: 100%;
+      max-height: 0;
+      padding: 0;
+    }
+  }
 </style>
 
 <script>
