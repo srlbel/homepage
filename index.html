@@ -29,7 +29,7 @@
         <ul>
           <li><a href="https://outlook.office.com/mail/">ms outlook</a></li>
           <li><a href="https://teams.microsoft.com/v2/">ms teams</a></li>
-          <li><a href="https://pregradov.usc.edu.co/">moddle</a></li>
+          <li><a href="https://pregradov.usc.edu.co/">moodle</a></li>
         </ul>
       </div>
     </div>
@@ -39,7 +39,6 @@
       <div class="content closed">
         <ul>
           <li><a href="https://www.youtube.com/">youtube</a></li>
-          <li><a href="https://tidal.com/">tidal</a></li>
         </ul>
       </div>
     </div>
@@ -65,6 +64,8 @@
             <select id="theme-select" onchange="changeTheme(this.value)">
               <option value="mocha">catppuccin mocha</option>
               <option value="latte">catppuccin latte</option>
+              <option value="rose-pine">rosé pine</option>
+              <option value="rose-pine-dawn">rosé pine dawn</option>
             </select>
           </li>
           <li>
@@ -88,6 +89,18 @@
     --base-color: #eff1f5;
     --text-color: #4c4f69;
     --accent-color: #40a02b;
+  }
+
+  html[data-theme="rose-pine"] {
+    --base-color: #191724;
+    --text-color: #e0def4;
+    --accent-color: #9ccfd8;
+  }
+
+  html[data-theme="rose-pine-dawn"] {
+    --base-color: #faf4ed;
+    --text-color: #464261;
+    --accent-color: #286983;
   }
 
   html,
