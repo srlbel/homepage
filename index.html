@@ -21,57 +21,72 @@
 
 <body>
   <main class="main-container">
-    <img src="./assets/guts.jpg" />
+    <img id="main-image" alt="main image" />
 
-    <div class="card active-card">
-      <h1 onclick="toggleSelection(this)">school</h1>
-      <div class="content">
-        <ul>
-          <li><a href="https://outlook.office.com/mail/">ms outlook</a></li>
-          <li><a href="https://teams.microsoft.com/v2/">ms teams</a></li>
-          <li><a href="https://pregradov.usc.edu.co/">moodle</a></li>
-        </ul>
+    <div class="cards">
+
+      <div class="card active-card">
+        <h1 onclick="toggleSelection(this)">school</h1>
+        <div class="content">
+          <ul>
+            <li><a href="https://outlook.office.com/mail/">ms outlook</a></li>
+            <li><a href="https://teams.microsoft.com/v2/">ms teams</a></li>
+            <li><a href="https://pregradov.usc.edu.co/">moodle</a></li>
+          </ul>
+        </div>
       </div>
-    </div>
 
-    <div class="card">
-      <h1 onclick="toggleSelection(this)">music</h1>
-      <div class="content closed">
-        <ul>
-          <li><a href="https://www.youtube.com/">youtube</a></li>
-        </ul>
+      <div class="card">
+        <h1 onclick="toggleSelection(this)">music</h1>
+        <div class="content closed">
+          <ul>
+            <li><a href="https://www.youtube.com/">youtube</a></li>
+          </ul>
+        </div>
       </div>
-    </div>
 
-    <div class="card">
-      <h1 onclick="toggleSelection(this)">stuff</h1>
-      <div class="content closed">
-        <ul>
-          <li><a href="https://github.com/">github</a></li>
-          <li><a href="https://news.ycombinator.com/">hackernews</a></li>
-          <li> <a href="https://dash.cloudflare.com/">cloudflare</a></li>
-          <li> <a href="https://mail.proton.me/u/1/inbox">mail</a></li>
-        </ul>
+      <div class="card">
+        <h1 onclick="toggleSelection(this)">stuff</h1>
+        <div class="content closed">
+          <ul>
+            <li><a href="https://github.com/">github</a></li>
+            <li><a href="https://news.ycombinator.com/">hackernews</a></li>
+            <li> <a href="https://dash.cloudflare.com/">cloudflare</a></li>
+            <li> <a href="https://mail.proton.me/u/1/inbox">mail</a></li>
+          </ul>
+        </div>
       </div>
-    </div>
 
-    <div class="card">
-      <h1 onclick="toggleSelection(this)">config</h1>
-      <div class="content closed">
-        <ul class="theme-menu">
-          <li>
-            <label for="theme-select">theme:</label>
-            <select id="theme-select" onchange="changeTheme(this.value)">
-              <option value="mocha">catppuccin mocha</option>
-              <option value="latte">catppuccin latte</option>
-              <option value="rose-pine">rosé pine</option>
-              <option value="rose-pine-dawn">rosé pine dawn</option>
-            </select>
-          </li>
-          <li>
-            <button class="reset-btn" onclick="resetTheme()">reset theme</button>
-          </li>
-        </ul>
+      <div class="card">
+        <h1 onclick="toggleSelection(this)">config</h1>
+        <div class="content closed">
+          <ul class="theme-menu">
+            <li>
+              <label for="theme-select">theme:</label>
+              <select id="theme-select" onchange="changeTheme(this.value)">
+                <option value="mocha">catppuccin mocha</option>
+                <option value="latte">catppuccin latte</option>
+                <option value="rose-pine">rosé pine</option>
+                <option value="rose-pine-dawn">rosé pine dawn</option>
+              </select>
+            </li>
+            <li>
+              <button class="reset-btn" onclick="resetTheme()">reset theme</button>
+            </li>
+          </ul>
+          <ul class="theme-menu">
+            <li>
+              <label for="image-select">image:</label>
+              <select id="image-select" onchange="changeImage(this.value)">
+                <option value="guts.jpg">guts</option>
+                <option value="logo.jpg">archangel</option>
+              </select>
+            </li>
+            <li>
+              <button class="reset-btn" onclick="resetImage()">reset image</button>
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
   </main>
@@ -136,12 +151,18 @@
     gap: 2rem;
   }
 
+  .cards {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 0;
+  }
+
   .card {
     display: flex;
     flex-direction: row;
     align-items: stretch;
     min-height: 15rem;
-    gap: 1rem;
   }
 
   .card h1 {
@@ -176,6 +197,8 @@
     width: 200px;
     overflow: hidden;
     transition: width 0.3s ease;
+    overflow-x: hidden;
+    overflow-y: auto;
   }
 
   .content.closed {
@@ -184,7 +207,9 @@
   }
 
   .content ul {
+    width: 200px;
     list-style: none;
+    box-sizing: border-box;
     padding: 1rem;
     margin: 0;
     text-align: left;
@@ -259,13 +284,20 @@
       object-fit: contain;
     }
 
+    .cards {
+      flex-direction: column;
+      gap: 0;
+      width: 100%;
+      max-width: 22rem;
+    }
+
     .card {
       flex-direction: column;
       align-items: stretch;
       min-height: 0;
       gap: 0;
       width: 100%;
-      max-width: 22rem;
+      max-width: 100%;
     }
 
     .card h1 {
@@ -278,8 +310,14 @@
     .content {
       width: 100%;
       height: auto;
+      overflow-x: hidden;
+      overflow-y: hidden;
       max-height: 20rem;
       transition: max-height 0.3s ease;
+    }
+
+    .content ul {
+      width: 100%;
     }
 
     .content.closed {
@@ -292,14 +330,37 @@
 
 <script>
   const DEFAULT_THEME = "mocha";
+  const DEFAULT_IMAGE = "guts.jpg";
+  const IMAGE_DIR = "assets/"
+
+  function applyImage(imageName) {
+    document.getElementById("main-image").src = IMAGE_DIR + imageName;
+  }
+
+  applyImage(localStorage.getItem("image") || DEFAULT_IMAGE)
 
   document.addEventListener("DOMContentLoaded", () => {
     const savedTheme = localStorage.getItem("theme") || DEFAULT_THEME;
-    const selectEl = document.getElementById("theme-select");
-    if (selectEl) {
-      selectEl.value = savedTheme;
-    }
+    const savedImage = localStorage.getItem("image") || DEFAULT_IMAGE;
+
+    const selectTheme = document.getElementById("theme-select");
+    const selectImage = document.getElementById("image-select");
+
+    if (selectTheme) selectTheme.value = savedTheme;
+
+    if (selectImage) selectImage.value = savedImage;
   });
+
+  function changeImage(imageName) {
+    applyImage(imageName);
+    localStorage.setItem("image", imageName);
+  }
+
+  function resetImage() {
+    localStorage.removeItem("image");
+    changeImage(DEFAULT_IMAGE);
+    document.getElementById("image-select").value = DEFAULT_IMAGE;
+  }
 
   function changeTheme(themeName) {
     document.documentElement.setAttribute("data-theme", themeName);
